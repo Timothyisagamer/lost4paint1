@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lost_4Paint Admin</title><link rel="stylesheet" href="admin.css"></head><body><aside><img src="../assets/logo.png"><button data-tab="dashboard">Dashboard</button><button data-tab="booking">Booking</button><button data-tab="contacts">Contact Forms</button><button data-tab="analytics">Analytics</button><button data-tab="content">Content / Portfolio</button><button data-tab="community">Community Board</button><button data-tab="social">Social Media</button><button data-tab="inventory">Inventory / Products</button><a href="/" target="_blank">View Website</a></aside><main><section id="login" class="panel"><h1>Admin Login</h1><p>Use your Cloudflare ADMIN_PASSWORD.</p><input id="password" type="password" placeholder="Admin password"><button id="loginBtn">Unlock Admin</button><p id="loginStatus"></p></section><section id="app" hidden><h1 id="tabTitle">Dashboard</h1><div id="tabContent"></div><div class="savebar"><button id="saveBtn">Push Real-Time Website Update</button><span id="saveStatus"></span></div></section></main><script src="admin.js"></script>
+<div style="padding:20px">
+  <h3>Change Admin Password</h3>
+  <input id="newPassword" type="password" placeholder="New password">
+  <button id="changePasswordBtn">Update Password</button>
+  <p>Default Password: admin123</p>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

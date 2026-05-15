@@ -1,0 +1,1 @@
+export async function onRequestPost({request,env}){const body=await request.json();body.type='contact';body.createdAt=new Date().toISOString();const key='contact:'+Date.now();await env.FORM_DATA?.put(key,JSON.stringify(body));return Response.json({ok:true});}

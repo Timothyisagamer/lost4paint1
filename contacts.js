@@ -1,0 +1,1 @@
+export async function onRequestPost({request,env}){const body=await request.json();body.type='booking';body.createdAt=new Date().toISOString();const key='booking:'+Date.now();await env.FORM_DATA?.put(key,JSON.stringify(body));return Response.json({ok:true});}

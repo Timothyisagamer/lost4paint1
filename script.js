@@ -1,0 +1,2 @@
+function auth(request,env){return request.headers.get('authorization')===`Bearer ${env.ADMIN_PASSWORD}`}
+export async function onRequestGet({request,env}){if(!auth(request,env))return new Response('Unauthorized',{status:401});const list=await env.FORM_DATA?.list({prefix:'contact:'});const out=[];for(const k of list.keys){out.push(await env.FORM_DATA.get(k.name,'json'))}return Response.json(out.reverse());}

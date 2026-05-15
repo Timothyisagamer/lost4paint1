@@ -1,0 +1,42 @@
+let token='';
+
+function getPassword(){
+  return localStorage.getItem('lost4paint_admin_password') || 'admin123';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+
+  const loginBtn = document.getElementById('loginBtn');
+  const password = document.getElementById('password');
+  const loginStatus = document.getElementById('loginStatus');
+  const login = document.getElementById('login');
+  const app = document.getElementById('app');
+
+  if(loginBtn){
+    loginBtn.onclick = () => {
+      if(password.value !== getPassword()){
+        if(loginStatus) loginStatus.textContent = 'Wrong password.';
+        return;
+      }
+
+      if(login) login.hidden = true;
+      if(app) app.hidden = false;
+    };
+  }
+
+  const changeBtn = document.getElementById('changePasswordBtn');
+
+  if(changeBtn){
+    changeBtn.onclick = () => {
+      const newPass = document.getElementById('newPassword').value;
+
+      if(!newPass){
+        alert('Enter a new password.');
+        return;
+      }
+
+      localStorage.setItem('lost4paint_admin_password', newPass);
+      alert('Password updated successfully.');
+    };
+  }
+});
